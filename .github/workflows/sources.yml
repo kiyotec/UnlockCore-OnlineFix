@@ -1,0 +1,25 @@
+name: Track OnlineFix sources
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: onlinefix-source-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - run: node --test scripts/sync.test.mjs
+      - run: node scripts/sync.mjs
+      - name: Publish source status
+        if: always()
+        run: |
+          git add index.json README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Update OnlineFix catalog"
+          git push origin HEAD:main

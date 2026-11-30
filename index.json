@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "packages": [
+    {
+      "appId": 3527290,
+      "name": "PEAK",
+      "version": "3.0.0-GDK",
+      "sourceUrl": "https://online-fix.me/games/officialservers/17801-peak-po-seti.html",
+      "platform": "microsoftstore",
+      "installMode": "manual",
+      "verified": false,
+      "supportedBuildIds": [],
+      "gameExecutable": "PEAK.exe",
+      "gameHashes": {},
+      "archiveUrl": null,
+      "archiveSha256": null,
+      "archiveBytes": 0,
+      "files": [],
+      "launcher": null,
+      "updatedAt": "2026-11-04"
+    }
+  ]
+}
